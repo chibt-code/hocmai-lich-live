@@ -1,50 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/",
-      "permanent": false
-    },
-    {
-      "source": "/api/weeks",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/api/weeks",
-      "permanent": false
-    },
-    {
-      "source": "/api/week",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/api/week",
-      "permanent": false
-    },
-    {
-      "source": "/api/notices",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/api/notices",
-      "permanent": false
-    },
-    {
-      "source": "/image/:path*",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/image/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/admin",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/admin",
-      "permanent": false
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/admin/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/signin-with-chatgpt",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/signin-with-chatgpt",
-      "permanent": false
-    },
-    {
-      "source": "/signin-with-chatgpt/:path*",
-      "destination": "https://hocmai-lich-hoc-tuan.plaidhatch128.chatgpt.site/signin-with-chatgpt/:path*",
-      "permanent": false
-    }
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {"api/entry.js": {"maxDuration": 60}},
+  "rewrites": [
+    {"source": "/", "destination": "/api/entry?__route=/"},
+    {"source": "/admin", "destination": "/api/entry?__route=/admin"},
+    {"source": "/admin/:rest*", "destination": "/api/entry?__route=/admin/:rest*"},
+    {"source": "/api/:rest*", "destination": "/api/entry?__route=/api/:rest*"},
+    {"source": "/image/:rest*", "destination": "/api/entry?__route=/image/:rest*"},
+    {"source": "/mcp", "destination": "/api/entry?__route=/mcp"},
+    {"source": "/signin-with-chatgpt", "destination": "/api/entry?__route=/admin"}
   ]
 }
