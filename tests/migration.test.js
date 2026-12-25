@@ -56,3 +56,18 @@ test('No accidental mutation through MCP auth headers; logout expires cookie',as
  const q=await post('/mcp',{id:1,method:'tools/call',params:{name:'publish_week',arguments:demo}},{'oai-authenticated-user-email':'fake@example.test'});assert.equal((await q.json()).result.isError,true);
  const out=await call('/admin/logout',{method:'POST',headers:{origin:base,cookie}});assert.equal(out.status,303);assert.ok(out.headers.get('set-cookie').includes('Max-Age=0'));
 });
+
+test('Migration CSV can include historical weeks and exposes bulk import only to the owner',async()=>{
+ const {default:page}=await import('../lib/page.js');
+ const {runInNewContext}=await import('node:vm');
+ const admin=page(true,true,{preview:true,storage:true,sheetId:'sampleSheet12345',sheetGid:'123'});
+ const visitor=page(false,false,{preview:true,storage:true});
+ assert.ok(admin.includes('id="importAllCSV"')&&admin.includes('id="csvHistory"'));
+ assert.ok(admin.includes('sampleSheet12345'));
+ assert.ok(!visitor.includes('sampleSheet12345')&&!visitor.includes('id="importAllCSV"'));
+ const code=admin.slice(admin.indexOf('function parseCSV(text)'),admin.indexOf('function selectedImportWeeks()'));
+ const parse=runInNewContext(code+'; parseScheduleCSV');
+ const row=(date,week,exam,path,notice)=>{let r=Array(35).fill('');r[0]='Vật lí';r[2]='Bài mẫu';r[3]='GV mẫu';r[4]=date;r[6]='18:00-20:00';r[29]='Tổng ôn';r[30]=week;r[32]=exam;r[33]=path;r[34]=notice;return r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')};
+ let result=parse('\uFEFF'+[row('14/12/2026','W51 (14/12-20/12)','HSA','VIP 1','Thông báo\nDòng "hai"'),row('21/12/2026','W52 (21/12-27/12)','HSA','VIP 1','Mẫu'),row('21/12/2026','W51 (14/12-20/12)','HSA','VIP 1','Sai tuần'),row('21/12/2026','W52 (21/12-27/12)','','VIP 1','Thiếu kỳ thi')].join('\r\n'));
+ assert.equal(result.size,2);assert.equal(result.get('2026-12-14')[0].notice,'Thông báo\nDòng "hai"');assert.equal(result.get('2026-12-21').length,1);
+});

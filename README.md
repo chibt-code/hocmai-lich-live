@@ -18,7 +18,7 @@ Nếu chưa có kho dữ liệu, Preview hiển thị dữ liệu minh họa có
   - SHEET_GID: gid của đúng tab Lịch Live (phần gid=).
   Cấu hình production riêng sau khi kiểm thử. Redeploy sau khi thay đổi biến.
 4. Mở Preview, vào Quản trị; đăng nhập rồi chọn tạo mã kết nối. Sao chép Apps Script sinh ra vào một **dự án Apps Script mới** hoặc file riêng trong project hiện tại, không ghi đè script đang đồng bộ website cũ. Chạy `setupHocmaiVercelSync` và cấp quyền cần thiết. Script đọc cột đã sử dụng ở website cũ (A:G, AD:AI), không gửi các cột khác. Nó đồng bộ tuần hiện tại và tương lai mỗi 5 phút. Nếu Vercel bảo vệ Preview, yêu cầu truy cập có thể bị chặn: chờ chủ sở hữu phê duyệt cách cấp quyền trước, không vô hiệu hóa bảo vệ một cách tùy tiện. Chạy `stopHocmaiVercelSync` để dừng lịch thử nghiệm.
-5. Nạp tuần lịch sử đã xuất từ dữ liệu cũ (qua CSV hoặc JSON trong trang quản trị); chỉ nạp các tuần được phép công khai. Kiểm tra dữ liệu thật, ảnh, link, thông báo và quyền quản trị. Không xóa R2 hay ngắt đồng bộ của hệ thống cũ.
+5. Nạp tệp CSV chuyển đổi riêng tư trong trang quản trị. Chọn Bao gồm các tuần đã qua để khôi phục lịch sử, rồi Nạp tất cả tuần trong tệp (hoặc nạp từng tuần). Xác nhận các tuần sắp được thay thế; chỉ nạp các tuần được phép công khai. Theo dõi số tuần nạp thành công, xử lý từng tuần báo lỗi. Kiểm tra dữ liệu thật, ảnh, link, thông báo và quyền quản trị. Không xóa R2 hay ngắt đồng bộ của hệ thống cũ.
 6. Chỉ promote/merge sau khi kiểm thử thực tế thành công, đã chuẩn bị kho và biến Production, đồng bộ lại nguồn sang URL chính thức. Khi thay đổi phiên bản, giữ lại khả năng rollback và xác nhận dữ liệu thật trên domain chính.
 
 ## Phân quyền
